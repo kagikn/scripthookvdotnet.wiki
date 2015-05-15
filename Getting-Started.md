@@ -63,4 +63,6 @@ class CreateVehicle : Script
 }
 ```
 
+***
+
 Now feel free to try out new things. There is already so much powerful stuff to play with.
