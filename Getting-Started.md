@@ -28,6 +28,7 @@ Below you can find a basic sample mod that creates a vehicle in front of the own
 
 ```cs
 using GTA;
+using GTA.Native;
 
 class CreateVehicle : Script
 {
