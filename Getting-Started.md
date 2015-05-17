@@ -27,8 +27,10 @@ Those 3 events provides the basic work area you can perfectly work with.
 Below you can find a basic sample mod that creates a vehicle in front of the own character perfectly heading 90° to the character to get on the car like a sir when pressing **Numpad0**.
 
 ```cs
+using System.Drawing;
 using System.Windows.Forms;
 using GTA;
+using GTA.Native;
 
 class CreateVehicle : Script
 {
@@ -40,14 +42,19 @@ class CreateVehicle : Script
         KeyDown += onKeyDown;
     }
 
+    private void onTick(object sender, EventArgs e)
+    {
+       
+    }
+
     private void onKeyDown(object sender, KeyEventArgs e)
     {
         
     }
 
-	private void onKeyUp(object sender, KeyEventArgs e)
+    private void onKeyUp(object sender, KeyEventArgs e)
     {
-        if(e.KeyCode == Keys.NumPad0)
+        if (e.KeyCode == Keys.NumPad0)
         {
             Vehicle vehicle = World.CreateVehicle(VehicleHash.Adder, Game.Player.Character.Position + Game.Player.Character.ForwardVector * 3.0f, Game.Player.Character.Heading + 90);
             vehicle.CanTiresBurst = false;
@@ -57,12 +64,6 @@ class CreateVehicle : Script
             vehicle.NumberPlate = "SHVDN";
         }
     }
-
-	private void onTick(object sender, EventArgs e)
-    {
-       
-    }
-
 }
 ```
 
