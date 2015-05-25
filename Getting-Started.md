@@ -67,6 +67,11 @@ class CreateVehicle : Script
 }
 ```
 
+## Code-Snippets
+This is a collection of some useful code-snippets made by users. Feeld free to add more!
+
+* [Tick-System by Nacarpio](https://github.com/crosire/scripthookvdotnet/wiki/Tick-System-by-Nacorpio)
+
 ***
 
 Now feel free to try out new things. There is already so much powerful stuff to play with.
