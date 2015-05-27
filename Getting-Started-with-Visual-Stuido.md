@@ -1,4 +1,5 @@
 After downloading the ScriptHookVDotNet...
+
 _I am using Visual C# 2010, these instructions should work for newer versions._
 
 1. Create a new visual studio project of the "Class Library" type.
