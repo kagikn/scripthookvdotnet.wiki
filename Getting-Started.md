@@ -27,6 +27,7 @@ Those 3 events provides the basic work area you can perfectly work with.
 Below you can find a basic sample mod that creates a vehicle in front of the own character perfectly heading 90° to the character to get on the car like a sir when pressing **Numpad0**.
 
 ```cs
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 using GTA;
