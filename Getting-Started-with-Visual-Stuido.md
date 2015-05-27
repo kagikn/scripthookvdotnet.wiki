@@ -10,6 +10,8 @@ _I am using Visual C# 2010, these instructions should work for newer versions._
 7. Save the 'solution'.
 8. Copy the script.cs file to your '/scripts/' directory to run your code in-game.
 
+
 **Compiling your code to a DLL.**
+
 Simply press F6 (F7 in newer versions), or choose debug>build solution (from the top).
 Copy your compiled DLL over to your /scripts/ folder, and run the game.
