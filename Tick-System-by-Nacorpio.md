@@ -11,6 +11,12 @@ You could make it tick only when the ped is alive, and so on.
 Basically, it organizes the ticks, and makes the whole thing a lot easier.
 You can also give any instance a lifespan.
 
+If you still don't understand why you should use an updater, check my mod out:
+https://github.com/Nacorpio/GTA-Z/blob/master/GTAZ/Controllable/ControllableEntity.cs
+https://github.com/Nacorpio/GTA-Z/blob/master/GTAZ/Controllable/ControllablePed.cs
+https://github.com/Nacorpio/GTA-Z/blob/master/GTAZ/Controllable/ControllableVehicle.cs
+https://github.com/Nacorpio/GTA-Z/blob/master/GTAZ/Peds/ZombiePed.cs
+
 ````c#
 public abstract class Updater {
 
