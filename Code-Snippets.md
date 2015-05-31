@@ -2,7 +2,7 @@ This is a collection of some useful code-snippets made by users. Please feel fre
 
 **Quick Jump**
 
-[Tick-System by Nacorpio](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#tick-system-by-nacorpio)
+* [Tick-System by Nacorpio](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#tick-system-by-nacorpio)
 
 ***
 
