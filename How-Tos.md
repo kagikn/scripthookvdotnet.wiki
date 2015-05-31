@@ -18,7 +18,7 @@ Player
 * [Change Player Skin](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#change-player-skin)
 
 Other
-* [Calling native C++ Hash functions]()
+* [Calling native C++ Hash functions](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#calling-native-c-hash-functions)
 
 ***
 
