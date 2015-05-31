@@ -22,6 +22,23 @@ Every mod/script you write must inherit from the `Script` class. This class prov
 
 Those 3 events provides the basic work area you can perfectly work with.
 
+## Speeding up Development
+
+To avoid needing to constantly stop and start GTA V, you can use the script reloader in theScriptHookVDotNet.
+
+* Start GTA
+* Test out your scripts
+* Alt-tab back to your development environment (Visual Studio)
+* Make some changes
+* Build the script again
+* Copy the DLL file into the `scripts` folder in your GTA V directory
+* Alt-tab back into the game
+* And **press Insert to load the new script dll**.
+
+_**Note**: This also works with non compiled .cs or .vb files_
+
+You may also want to set up a post build event in Visual Studio to copy the compiled DLL to your scripts folder automatically.
+
 ## Code example
 
 Below you can find a basic sample mod that creates a vehicle in front of the own character perfectly heading 90° to the character to get on the car like a sir when pressing **Numpad0**.
@@ -33,24 +50,21 @@ using System.Windows.Forms;
 using GTA;
 using GTA.Native;
 
-class CreateVehicle : Script
+public class CreateVehicle : Script
 {
-
     public CreateVehicle()
     {
-        Tick += onTick;
-        KeyUp += onKeyUp;
-        KeyDown += onKeyDown;
+        this.Tick += onTick;
+        this.KeyUp += onKeyUp;
+        this.KeyDown += onKeyDown;
     }
 
     private void onTick(object sender, EventArgs e)
     {
-       
     }
 
     private void onKeyDown(object sender, KeyEventArgs e)
     {
-        
     }
 
     private void onKeyUp(object sender, KeyEventArgs e)
@@ -68,10 +82,11 @@ class CreateVehicle : Script
 }
 ```
 
-## Code-Snippets
-This is a collection of some useful code-snippets made by users. Feeld free to add more!
+## Further Reading
 
-* [Tick-System by Nacorpio](https://github.com/crosire/scripthookvdotnet/wiki/Tick-System-by-Nacorpio)
+[Code Snippets](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets)
+
+[How-Tos](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos)
 
 ***
 
