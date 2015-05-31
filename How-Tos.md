@@ -190,7 +190,7 @@ To teleport a player to a location, simply change the player's `Position` proper
 Game.Player.Character.Position = new Vector3(402.807f, 3175.139f, 53.14062f);
 ```
 
-_This also works for teleporting peds._
+_This also works for teleporting peds, vehicles and props._
 
 ***
 
