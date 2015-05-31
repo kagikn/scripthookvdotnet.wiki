@@ -27,7 +27,31 @@ ie. The second mod on the list will be number `1` when you call it in your code.
 #### 3. Apply the mods you want
 
 ```cs
+vehicle.SetMod(VehicleMod.FrontBumper, 3, true);
+vehicle.SetMod(VehicleMod.RearBumper, 1, true);
+```
+
+#### Full code example:
+
+```cs
+// 5 meters in front of the player
+var position = Game.Player.Character.GetOffsetInWorldCoords(new Vector3(0, 5, 0));
+
+// At 90 degrees to the players heading
+var heading = Game.Player.Character.Heading - 90;
+
+var vehicle = World.CreateVehicle(VehicleHash.Dubsta, position, heading);
+
+vehicle.DirtLevel = 15f;
+vehicle.CustomPrimaryColor = Color.White;
+vehicle.CustomSecondaryColor = Color.Black;
+vehicle.NumberPlate = "GTA V";
+
+vehicle.PlaceOnGround();
+
+// Set the vehicle mods
 Function.Call(Hash.SET_VEHICLE_MOD_KIT, vehicle.Handle, 0);
 vehicle.SetMod(VehicleMod.FrontBumper, 3, true);
 vehicle.SetMod(VehicleMod.RearBumper, 1, true);
+vehicle.SetMod(VehicleMod.Hood, 2, true);
 ```
