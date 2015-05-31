@@ -3,6 +3,7 @@ This is a collection of some useful code-snippets made by users. Please feel fre
 **Quick Jump**
 
 * [Tick-System by Nacorpio](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#tick-system-by-nacorpio)
+* [Logger Helper](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets#logger-helper)
 
 ***
 
@@ -160,3 +161,33 @@ public abstract class Updater
     }
 }
 ```
+
+***
+
+## Logger Helper
+
+As you cannot currently log items to the main ScriptHookVDotNet.log file, you can use this helper class to log events to a file of your choosing.
+
+```cs
+using System;
+using System.IO;
+
+/// <summary>
+/// Static logger class that allows direct logging of anything to a text file
+/// </summary>
+public static class Logger
+{
+    public static void Log(object message)
+    {
+        File.AppendAllText("MyModLogFile.log", DateTime.Now + " : " + message + Environment.NewLine);
+    }
+}
+```
+
+Usage:
+
+`Logger.Log("This will get written to the log!");`
+
+Result:
+
+`31/05/2015 15:06:23 : This will get written to the log!`
