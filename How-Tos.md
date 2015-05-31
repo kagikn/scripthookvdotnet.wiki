@@ -2,13 +2,23 @@ Here you can find a collection of "How-To" guides on doing various things in C#.
 
 **Quick Jump**
 
+Vehicles
 * [Setting Vehicle Modifications](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#setting-vehicle-modifications)
+
+World
 * [Spawn Props](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#spawn-props)
 * [Spawn Pickups](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#spawn-pickups)
+
+Peds
 * [Spawn Peds](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#spawn-peds)
-* [Change Player Skin](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#change-player-skin)
 * [Set Ped Props](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#set-ped-props)
 * [Set Ped Relationships](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#set-ped-relationships)
+
+Player
+* [Change Player Skin](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#change-player-skin)
+
+Other
+* [Calling native C++ Hash functions]()
 
 ***
 
@@ -180,3 +190,56 @@ _Todo_
 ## Set Ped Relationships
 
 _Todo_
+
+***
+
+## Calling native C++ Hash functions
+
+Sometimes the C# scripthook will not directly support something that you want to do. In this circumstance, you'll need to call the native C++ hash function to do this yourself.
+
+For example, the `Vehicle` object does not currently have a `Radio` property to allow you to change the radio station or enable/disable the radio.
+
+To do this you will need to use the `Function.Call()` method passing in the hash code and the parameters.
+
+To find out what the code is and the parameters you need, take a look at the [GTA V Native DB](http://www.dev-c.com/nativedb/).
+
+If you use the search box in the top right corner to search for `"SET_VEHICLE_RADIO_ENABLED"` it should open a box containing the hash info and parameters.
+
+> _**NOTE:** If you do not know the name of a hash, click the area that you think the hash will be in, then press `Ctrl + F` to search for it. For example, click "Audio", then press Ctrl + F and search for "radio" to find all radio related functions._
+
+From this box we can see that `SET_VEHICLE_RADIO_ENABLED` takes two parameters -> the vehicle object, and a toggle boolean. From this, we can then disable the radio for the players current vehicle like so:
+
+```cs
+// Pass in the Hash name and the parameters listed on NativeDB.
+Function.Call(Hash.SET_VEHICLE_RADIO_ENABLED, Game.Player.Character.CurrentVehicle, false);
+```
+
+If the C# compiler complains that a parameter you've supplied is not assignable to type `InputArgument`, you'll need to add `.Hash` to the end of it.
+
+For example, this will break because of the `characterModel` parameter:
+
+```cs
+Function.Call(Hash.SET_PLAYER_MODEL, Game.Player, characterModel);
+```
+
+But if we change `characterModel` to `characterModel.Hash`, it compiles successfully.
+
+### If the hash does not exist under the Hash enum
+
+Due to the speed at which both the NativeDB and the .NET Scripthook are being developed, there are often situations where the `Hash` enum does not contain the plain english hash name. A current example of this situation is the Hash "_SET_BLACKOUT" which can be found on the NativeDB, but does not exist under "Hash._SET_BLACKOUT".
+
+To call this hash, we need to pass in the raw hash value of `0x1268615ACE24D504` like so:
+
+```cs
+Function.Call(Hash._0x1268615ACE24D504, true);
+```
+
+### If NativeDB lists parameter types as `Any`
+
+If you find a hash on NativeDB that takes a parameter of type `Any`, it is highly likely that no-one has figured out what the parameter is yet.
+
+You'll need to do some experimenting with passing in different values to see if something works.
+
+The hash name will sometimes give you clues as to what the parameters should be. For example, if the hash is called `SET_BLACKOUT` and takes one `Any` type param, it's highly likely that the parameter is a boolean to toggle the blackout on or off.
+
+**NOTE:** If you figure out what the parameter types are, click the pencil icon next to the name of the hash on NativeDB and update the parameters! This will help everyone else who uses the NativeDB.
