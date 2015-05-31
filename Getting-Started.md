@@ -86,7 +86,7 @@ public class CreateVehicle : Script
 
 [Code Snippets](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets)
 
-[How-Tos](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos)
+[How-To Guides](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos)
 
 ***
 
