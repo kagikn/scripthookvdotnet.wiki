@@ -88,6 +88,8 @@ public class CreateVehicle : Script
 
 [How-To Guides](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos)
 
+[Calling Native C++ Hash Functions](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#calling-native-c-hash-functions)
+
 ***
 
 Now feel free to try out new things. There is already so much powerful stuff to play with.
