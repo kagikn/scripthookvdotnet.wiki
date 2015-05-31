@@ -216,7 +216,7 @@ To do this you will need to use the `Function.Call()` method passing in the hash
 
 To find out what the code is and the parameters you need, take a look at the [GTA V Native DB](http://www.dev-c.com/nativedb/).
 
-If you use the search box in the top right corner to search for `"SET_VEHICLE_RADIO_ENABLED"` it should open a box containing the hash info and parameters.
+If you use the search box in the top right corner to search for `SET_VEHICLE_RADIO_ENABLED` it should open a box containing the hash info and parameters.
 
 > _**NOTE:** If you do not know the name of a hash, click the area that you think the hash will be in, then press `Ctrl + F` to search for it. For example, click "Audio", then press Ctrl + F and search for "radio" to find all radio related functions._
 
