@@ -2,7 +2,7 @@ Quite a common thing to want to do is change the modifications _(bumpers, spoile
 
 This can be achieved easily with the `vehicle.SetMod()` method, however there are a few things you need to do before you can use it.
 
-### 1. Call the native hash function "SET_VEHICLE_MOD_KIT" like so:
+#### 1. Call the native hash function "SET_VEHICLE_MOD_KIT" like so:
 
 ```cs
 Function.Call(Hash.SET_VEHICLE_MOD_KIT, vehicle.Handle, 0);
