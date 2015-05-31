@@ -239,7 +239,9 @@ But if we change `characterModel` to `characterModel.Hash`, it compiles successf
 
 ### If the hash does not exist under the Hash enum
 
-Due to the speed at which both the NativeDB and the .NET Scripthook are being developed, there are often situations where the `Hash` enum does not contain the plain english hash name. A current example of this situation is the Hash "_SET_BLACKOUT" which can be found on the NativeDB, but does not exist under "Hash._SET_BLACKOUT".
+Due to the speed at which both the NativeDB and the .NET Scripthook are being developed, there are often situations where the `Hash` enum does not contain the plain English hash name.
+
+A current example of this situation is the Hash `SET_BLACKOUT` which can be found on the NativeDB, but does not exist under `Hash.SET_BLACKOUT`.
 
 To call this hash, we need to pass in the raw hash value of `0x1268615ACE24D504` like so:
 
