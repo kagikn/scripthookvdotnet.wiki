@@ -246,10 +246,12 @@ A current example of this situation is the Hash `SET_BLACKOUT` which can be foun
 To call this hash, we need to pass in the raw hash value of `0x1268615ACE24D504` like so:
 
 ```cs
-Function.Call(Hash._0x1268615ACE24D504, true);
+Function.Call((Hash)0x1268615ACE24D504, true);
 ```
 
-### If NativeDB lists parameter types as `Any`
+> _**NOTE:** You could call `Hash._0x1268615ACE24D504`, but this may cause issues with future versions of the .NET scripthook that change the Hashes enum to remove raw values. As a general rule, use the enum if the hash has a name, and cast the raw to a hash if it doesn't._
+
+### If NativeDB lists a parameter type as `Any`
 
 If you find a hash on NativeDB that takes a parameter of type `Any`, it is highly likely that no-one has figured out what the parameter is yet.
 
