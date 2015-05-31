@@ -16,6 +16,7 @@ Peds
 
 Player
 * [Change Player Skin](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#change-player-skin)
+* [Teleport Player](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#teleport-player)
 
 Other
 * [Calling native C++ Hash functions](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#calling-native-c-hash-functions)
@@ -178,6 +179,18 @@ characterModel.MarkAsNoLongerNeeded();
 ```
 
 **Note:** `ped.Model` does not have a setter so you cannot directly set it with `ped.Model = characterModel`
+
+***
+
+## Teleport Player
+
+To teleport a player to a location, simply change the player's `Position` property like so:
+
+```cs
+Game.Player.Character.Position = new Vector3(402.807f, 3175.139f, 53.14062f);
+```
+
+_This also works for teleporting peds._
 
 ***
 
