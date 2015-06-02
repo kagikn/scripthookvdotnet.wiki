@@ -21,6 +21,9 @@ Player
 Other
 * [Calling native C++ Hash functions](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#calling-native-c-hash-functions)
 
+Development
+* [Visual Studio Automatic DLL Copy](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos#visual-studio-automatic-dll-copy)
+
 ***
 
 ## Setting Vehicle Modifications
@@ -260,3 +263,17 @@ You'll need to do some experimenting with passing in different values to see if 
 The hash name will sometimes give you clues as to what the parameters should be. For example, if the hash is called `SET_BLACKOUT` and takes one `Any` type param, it's highly likely that the parameter is a boolean to toggle the blackout on or off.
 
 **NOTE:** If you figure out what the parameter types are, click the pencil icon next to the name of the hash on NativeDB and update the parameters! This will help everyone else who uses the NativeDB.
+
+***
+
+## Visual Studio Automatic DLL Copy
+
+To speed up development of your GTA V mod, you can set up a post-build event in Visual Studio to automatically copy your compiled mod DLL to your `scripts` folder.
+
+To do this, right click on your project and click "Properties".
+
+In the screen that appears, click "Build Events" on the left, then in the "Post-build event command line" textbox enter the following:
+
+`COPY "$(TargetDir)\MyGtaMod.dll" "C:\Program Files(x86)\steam\steamapps\common\Grand Theft Auto V\scripts"`
+
+You will need to replace the dll filename with the name of your dll and enter the correct path to your scripts folder.
