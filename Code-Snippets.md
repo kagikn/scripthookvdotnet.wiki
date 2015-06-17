@@ -191,3 +191,81 @@ Usage:
 Result:
 
 `31/05/2015 15:06:23 : This will get written to the log!`
+
+## Simple Command/Hotkey Script
+
+This is a basic script which allows you to easily add more commands/hotkeys by adding them to a dictionary. This script is especially useful if you just want to test new features. When you press Comma/Dot on your NumPad, a text-prompt will open and you can input your command.
+
+````c#
+    public class MainScript : Script
+    {
+        private readonly Dictionary<Keys, Action> _hotkeys;
+        private readonly Dictionary<string, Action<string>> _hotstrings;
+        private readonly UIText _statusText;
+        private bool _enabled;
+        public bool Enabled
+        {
+            get { return _enabled; }
+            set
+            {
+                _statusText.Caption = "Example Script: " + (value ? "~g~ON" : "~r~OFF");
+                _enabled = value;
+            }
+        }
+
+        public MainScript()
+        {
+            Tick += OnTick;
+            KeyDown += OnKeyDown;
+            Interval = 0;
+
+            _statusText = new UIText("Example Script: ~r~OFF", new Point(10, 10), 0.4f, Color.WhiteSmoke, 0, false);
+            Enabled = true;
+
+            _hotstrings = new Dictionary<string, Action>();
+            _hotstrings.Add("zerowanteds", (args) =>
+            {
+                Game.Player.WantedLevel = 0;
+                UI.Notify("Wanteds cleared!");
+            });
+
+            _hotkeys = new Dictionary<Keys, Action>();
+            _hotkeys.Add(Keys.Decimal, () =>
+            {
+                string result = Game.GetUserInput(20);
+                if (result == null)
+                    return;
+                if (_hotstrings.ContainsKey(result))
+                    _hotstrings[result](result.Split(' ').Skip(1));
+                else
+                    UI.Notify("Unknown Command");
+            });
+            _hotkeys.Add(Keys.NumPad1, SpawnVeh);
+        }
+
+        private void OnTick(object sender, EventArgs e)
+        {
+            _statusText.Draw();
+
+            if (!Enabled)
+                return;
+        }
+
+        private void OnKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.F5)
+                Enabled = !Enabled;
+
+            if (!Enabled)
+                return;
+
+            foreach (var hotkey in _hotkeys.Keys.Where(hotkey => e.KeyCode == hotkey))
+                _hotkeys[hotkey]();
+        }
+
+        public void SpawnVeh()
+        {
+            //Spawn a Vehicle
+        }
+    }
+````
