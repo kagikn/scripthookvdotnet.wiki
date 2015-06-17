@@ -236,8 +236,9 @@ This is a basic script which allows you to easily add more commands/hotkeys by a
                 string result = Game.GetUserInput(20);
                 if (result == null)
                     return;
-                if (_hotstrings.ContainsKey(result))
-                    _hotstrings[result](result.Split(' ').Skip(1).ToArray());
+                String[] command = result.Split(' ');;
+                if (_hotstrings.ContainsKey(command[0]))
+                    _hotstrings[command[0]](command.Skip(1).ToArray());
                 else
                     UI.Notify("Unknown Command");
             });
