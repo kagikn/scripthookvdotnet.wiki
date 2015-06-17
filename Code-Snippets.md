@@ -200,7 +200,7 @@ This is a basic script which allows you to easily add more commands/hotkeys by a
     public class MainScript : Script
     {
         private readonly Dictionary<Keys, Action> _hotkeys;
-        private readonly Dictionary<string, Action<string>> _hotstrings;
+        private readonly Dictionary<string, Action<string[]>> _hotstrings;
         private readonly UIText _statusText;
         private bool _enabled;
         public bool Enabled
@@ -222,7 +222,7 @@ This is a basic script which allows you to easily add more commands/hotkeys by a
             _statusText = new UIText("Example Script: ~r~OFF", new Point(10, 10), 0.4f, Color.WhiteSmoke, 0, false);
             Enabled = true;
 
-            _hotstrings = new Dictionary<string, Action>();
+            _hotstrings = new Dictionary<string, Action<string[]>>();
             _hotstrings.Add("zerowanteds", (args) =>
             {
                 Game.Player.WantedLevel = 0;
@@ -236,7 +236,7 @@ This is a basic script which allows you to easily add more commands/hotkeys by a
                 if (result == null)
                     return;
                 if (_hotstrings.ContainsKey(result))
-                    _hotstrings[result](result.Split(' ').Skip(1));
+                    _hotstrings[result](result.Split(' ').Skip(1).ToArray());
                 else
                     UI.Notify("Unknown Command");
             });
@@ -263,6 +263,11 @@ This is a basic script which allows you to easily add more commands/hotkeys by a
                 _hotkeys[hotkey]();
         }
 
+        public void SpawnVeh()
+        {
+            //Spawn a Vehicle
+        }
+    }
         public void SpawnVeh()
         {
             //Spawn a Vehicle
