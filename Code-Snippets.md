@@ -269,9 +269,4 @@ This is a basic script which allows you to easily add more commands/hotkeys by a
             //Spawn a Vehicle
         }
     }
-        public void SpawnVeh()
-        {
-            //Spawn a Vehicle
-        }
-    }
 ````
