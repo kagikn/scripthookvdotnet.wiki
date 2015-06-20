@@ -174,7 +174,7 @@ if (characterModel.IsInCdImage && characterModel.IsValid)
 
     // Set the player's model
     Function.Call(Hash.SET_PLAYER_MODEL, Game.Player, characterModel.Hash);
-    Function.Call(Hash.SET_PED_DEFAULT_COMPONENT_VARIATION, Game.Player);
+    Function.Call(Hash.SET_PED_DEFAULT_COMPONENT_VARIATION, Game.Player.Character.Handle);
 }
 
 // Delete the model from memory after we've assigned it
