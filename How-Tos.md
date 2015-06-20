@@ -275,7 +275,7 @@ To do this, right click on your project and click "Properties".
 In the screen that appears, click "Build Events" on the left, then in the "Post-build event command line" textbox enter the following:
 
 ```
-COPY "$(TargetDir)\MyGtaMod.dll" "C:\Program Files(x86)\steam\steamapps\common\Grand Theft Auto V\scripts"
+COPY "$(TargetDir)$(TargetFileName)" "C:\Program Files(x86)\steam\steamapps\common\Grand Theft Auto V\scripts"
 ```
 
-You will need to replace the dll filename with the name of your dll and enter the correct path to your scripts folder.
+You will need enter the correct path to your scripts folder.
