@@ -240,6 +240,13 @@ Function.Call(Hash.SET_PLAYER_MODEL, Game.Player, characterModel);
 
 But if we change `characterModel` to `characterModel.Hash`, it compiles successfully.
 
+### Returning something from a native
+
+If you want to return something when calling a native, you must put it between <> after Function.Call.
+For example:   var test = Function.Call<int>(GTA.Native.Hash.CREATE_SYNCHRONIZED_SCENE, Game.Player.Character.Position.X, Game.Player.Character.Position.Y, Game.Player.Character.Position.Z - 1, 0, 0, 180, 2);
+
+We want to return the synchronized scene id, so we put <int> after Function.Call to state we want to return something, and test is what holds to returned scene id.
+
 ### If the hash does not exist under the Hash enum
 
 Due to the speed at which both the NativeDB and the .NET Scripthook are being developed, there are often situations where the `Hash` enum does not contain the plain English hash name.
