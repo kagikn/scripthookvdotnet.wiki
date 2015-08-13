@@ -242,13 +242,13 @@ But if we change `characterModel` to `characterModel.Hash`, it compiles successf
 
 ### Returning something from a native
 
-If you want to return something when calling a native, you must put it between `<>` after `Function.Call`.
+If you want to return something when calling a native, you cast the `Function.Call` to the type you want to return by putting the type inside angle brackets like so: `Function.Call<int>()`.
 For example:
 ```cs
 var test = Function.Call<int>(GTA.Native.Hash.CREATE_SYNCHRONIZED_SCENE, Game.Player.Character.Position.X, Game.Player.Character.Position.Y, Game.Player.Character.Position.Z - 1, 0, 0, 180, 2);
 ```
 
-We want to return the synchronized scene id, so we put `<int>` after `Function.Call` to state we want to return something, and test is what holds to returned scene id.
+We want to return the synchronized scene id, so we cast the `Function.Call` to an `int`, and then we can access the return value.
 
 ### If the hash does not exist under the Hash enum
 
