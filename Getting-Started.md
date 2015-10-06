@@ -24,7 +24,7 @@ Those 3 events provides the basic work area you can perfectly work with.
 
 ## Speeding up Development
 
-To avoid needing to constantly stop and start GTA V, you can use the script reloader in theScriptHookVDotNet.
+To avoid needing to constantly stop and start GTA V, you can use the script reloader in the ScriptHookVDotNet.
 
 * Start GTA
 * Test out your scripts
