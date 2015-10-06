@@ -5,7 +5,7 @@ If you are new to ScriptHookVDotNet, check out the **[Getting Started](https://g
 You can also jump straight into the [How-To Guides](https://github.com/crosire/scripthookvdotnet/wiki/How-Tos) or read some [Code Snippets](https://github.com/crosire/scripthookvdotnet/wiki/Code-Snippets).
 
 
-#### Reccomended IDE
+#### Recommended IDE
 
 [Visual Studio](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx) is the recommended IDE for developing with ScriptHookVDotNet. The community edition is free and there is no reason not to use it when writing C# code.
 
